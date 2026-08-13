@@ -1,34 +1,41 @@
 # startup-skills
 
-Skills de Claude Code para pasar de "no sé qué hacer" a "alguien me pagó".
+Notas y setup para pasar de "no sé qué hacer" a "alguien me pagó", usando skills
+ya hechas en vez de reinventarlas.
 
-Dos skills, en orden:
+## Skills instaladas (de [wondelai/skills](https://github.com/wondelai/skills), MIT)
+
+```bash
+npx skills add wondelai/skills/mom-test --global
+npx skills add wondelai/skills/hundred-million-offers --global
+npx skills add wondelai/skills/create-business --global
+```
 
 | Skill | Para qué |
 |---|---|
-| `elegir-idea` | Sacar 5 ideas de lo que YA sabes hacer y quedarte con una. |
-| `validar-rapido` | Conseguir un pago (o un no) en 7 días, sin construir el producto. |
-
-## Instalar
-
-```bash
-git clone https://github.com/nicosil02/startup-skills.git ~/.claude/skills-startup
-```
-
-Luego copia las carpetas de `skills/` a `~/.claude/skills/`, o apunta tu config ahí.
+| `create-business` | metaskill: de idea a negocio validado, fase por fase, guarda estado en `docs/` |
+| `mom-test` | preguntar a clientes sin que te mientan por cortesía |
+| `hundred-million-offers` | diseñar la oferta y el precio (invocada también por `create-business`) |
 
 ## Uso
 
 ```
-/elegir-idea
+/create-business
 ```
 
+Orquesta las otras dos (y varias más) en orden. Para invocar una sola suelta:
+
 ```
-/validar-rapido
+/mom-test
 ```
 
-## Lo que este repo NO hace
+## Notas del proceso
 
-No genera ideas de moda ni "negocios pasivos". La única ventaja que tienes sobre
-cualquier persona con Claude es lo que ya sabes y a quién ya conoces. Las dos
-skills empiezan por ahí.
+Las notas de validación (entrevistas, ofertas probadas, resultados) van al
+vault de Obsidian, no a este repo.
+
+## Por qué no hay skills propias aquí
+
+Existían dos skills caseras (`elegir-idea`, `validar-rapido`) que hacían lo
+mismo que `create-business` + `mom-test`, pero peor probadas. Se borraron para
+no mantener una versión inferior de algo que ya existe.
